@@ -2,10 +2,10 @@
 import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
 import {addonOutput} from '../../services/addon-path.mjs'
-import {homedir} from 'node:os'
+import {humanoitPaths} from '../../services/humanoit-home.mjs'
 import {join} from 'node:path'
 import {convertLips} from '../../services/package-convert.mjs'
-const cache=join(homedir(),'Humanoit','PrivateAssets','Models','LPSHead')
+const cache=join(humanoitPaths().sourceModels,'LPSHead')
 mkdirSync(cache,{recursive:true})
 const src='https://casual-effects.com/g3d/data10/research/model/lpshead/lpshead.zip'
 const file=join(cache,'lpshead.zip')
