@@ -32,7 +32,7 @@ If the requested release is missing, the same command downloads and installs it 
 | Pattern garments on Windows x64 | Try Warp CUDA if a CUDA device is present. Otherwise use Warp CPU if its test succeeds. CUDA accelerates physics while the learned update runs on CPU. AMD and Intel GPUs currently use the CPU path. |
 | Voice | Local CPU inference using separately installed speech models and Python dependencies. |
 | 3D hair from a portrait | Optional SAFE-Hair setup on macOS 14+ or Windows 10+ x64. Internal noncommercial research only. Inference runs locally with Metal on supported Macs, CUDA on compatible NVIDIA PCs, or CPU. The Mac fitting pass uses the CPU. |
-| Nano Banana and Tripo | The companion manages credentials and jobs locally. Generation sends prompts and images to Google or Tripo using the user's account and may cost money. |
+| Nano Banana, Meshy and Tripo | The companion manages credentials and jobs locally. Cloud requests can send prompts or images to the selected provider and incur charges on the user's account. |
 | MCP | The local MCP client launches the bundled stdio process using the copied configuration. The assistant may use an external LLM. Review the client's data policy before sharing editor state. |
 
 ### Optional models and solvers
@@ -57,7 +57,9 @@ In the Clothing inspector, check the fit and device on the garment itself. **Met
 
 **Voice** requires `Humanoit/PrivateAssets/Speech` under the user's home directory. Provide `face.bin`, the licensed `epic/Source/MetaHumanSpeech2Face/Private/DataDefs.h` and the audio encoder and animation decoder assets under `epic/data`. Install [the requirements](../scripts/speech/requirements.txt) in `Speech/.venv`. A short silence sample verifies the actual mapping and output. The bundle excludes private models and licensed packs.
 
-**AI services** use **Settings → Integrations → Nano Banana** or **Tripo**. The local settings file is `~/Library/Application Support/Humanoit/api-keys.json` on Mac and `%LOCALAPPDATA%\Humanoit\api-keys.json` on Windows. The file stores credentials as plain JSON under the local account. The settings API returns presence flags and permissions. A new key passes from its input field to the companion. It is never included in a project or the MCP instructions. If a paid request loses its response, check the provider before resubmitting.
+**AI services** use **Settings → Integrations → Nano Banana**, **Meshy**, or **Tripo**. The local settings file is `~/Library/Application Support/Humanoit/api-keys.json` on Mac and `%LOCALAPPDATA%\Humanoit\api-keys.json` on Windows. The file stores credentials as plain JSON under the local account. The settings API returns presence flags and permissions. A new key passes from its input field to the companion. It is never included in a project or the MCP instructions. If a paid request loses its response, check the provider before resubmitting.
+
+**Generate 3D Hair** still runs SAFE-Hair locally. To try a cloud mesh instead, enable Meshy and save your API key in **Settings → Integrations → Meshy**. Review a single image showing just the hairstyle, choose **Generate mesh with Meshy**, and confirm that you want to send the image and use your Meshy credits. Companion uses Meshy Image to 3D v2 with the `latest` geometry model and imports the untextured GLB through the existing mesh import flow. **Resume Meshy job** checks a saved job without submitting another. Earlier Tripo jobs can still be resumed separately.
 
 ## Shared architecture
 

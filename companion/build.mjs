@@ -108,7 +108,8 @@ export async function stageShared(stage,origin){
     await mkdir(dirname(destination),{recursive:true})
     await copyFile(source,destination)
   }
-  await writeFile(join(stage,'package.json'),json({private:true,type:'module'}))
+  const {version}=JSON.parse(await read('package.json'))
+  await writeFile(join(stage,'package.json'),json({private:true,type:'module',version}))
   if(origin)await writeFile(join(stage,'companion/origin.json'),json({origin}))
   await bundleMcp(stage)
   // A bundled module may parse differently from its source after a dependency
