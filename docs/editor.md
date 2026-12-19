@@ -93,6 +93,14 @@ On a character using the installed character package, open **Hands → Shape →
 
 **Save current** in the hand library stores a reusable identity on this site. Use **Save project** to keep the arms, camera, light rig and complexion with the hands. The optional Soft Porcelain skin is installed separately through **Settings → Integrations → Packages**.
 
+## Inspect the lower leg
+
+With the character package installed, open **Feet → Shape**. Under **Lower leg**, turn up **Muscle response** on one or both sides. Play **Heel raise** and **Weight shift** under **Test motion**. Compare the back of the calf and the front of the shin at the same frame with the slider at 0% and 100%. Zero is the default and leaves the surface unchanged.
+
+Choose **Calf** beside **Test motion** to inspect the fitted structures during playback. Use **Rear**, select a gastrocnemius head and toggle **Isolate**, or hide **Muscles** to trace the Achilles tendon to the heel. **Pivots** marks the native knee and ankle. Close the inspector with **Esc**.
+
+The calf view uses procedural sections fitted to the character, not the optional Footsie 2 package. **Activation** estimates relative drive from ankle pitch, knee bend and support, independent of the surface slider. **Thickness** estimates skin cover along radial sections; the two heel landmarks have no cover reading. These are animation guides, not measured anatomy or muscle forces.
+
 ## Paint a streak of color
 
 To try the [two-tone tint](images/hair.webp), choose **Shadow Blonde · Layered Waves** in **Hair → Hairstyle → Library**. Open **Edit hairstyle → Edit** and set **Color** to `#115775`. Choose **Strands → Tint** and set **Accent color** to `#D65BF5`. Start with **Radius** at 52 px and **Strength** at 80%. Click a few neighboring locks. Hold <kbd>Alt</kbd> while dragging to turn the head without painting.
