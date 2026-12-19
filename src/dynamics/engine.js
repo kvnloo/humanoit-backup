@@ -386,7 +386,7 @@ export function createDynamics(body,model){
       leg.state.contactSamples=area
     }
     history=next
-    applyLowerLeg(body,model.rest,frame,model.digits,loads)
+    applyLowerLeg(body,model.rest,frame,model.digits,loads,pressure)
     normals(p,triangles,out.normals)
     const {bands,probe}=solvePressure(frame,{...tools,cuff:s.cuffs?tools.cuff:null,
       damping:s.damping,elasticity:s.elasticity},softness,pressure)
